@@ -87,6 +87,23 @@ define Device/h3c_magic-nx30-pro-mtkuboot
 endef
 TARGET_DEVICES += h3c_magic-nx30-pro-mtkuboot
 
+define Device/h3c_magic-nx30-pro-mtkuboot-112m
+  DEVICE_VENDOR := H3C
+  DEVICE_MODEL := Magic NX30 Pro
+  DEVICE_VARIANT := (MTK U-Boot 112M layout)
+  DEVICE_DTS := mt7981b-h3c-magic-nx30-pro-mtkuboot-112m
+  DEVICE_DTS_DIR := ../dts-ext
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 114688k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += h3c_magic-nx30-pro-mtkuboot-112m
+
 define Device/netcore_n60-pro-mtkuboot
   DEVICE_VENDOR := Netcore
   DEVICE_MODEL := N60 Pro
